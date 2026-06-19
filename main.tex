@@ -1,0 +1,283 @@
+% Esta plantillla es de carácter académico.
+% Prohibida su distribución comercial
+% Plantilla desarrollada por
+% Ing. Jairo Coy para Universidad San Buenaventura
+
+\documentclass{usbmed}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+% \usepackage[most]{tcolorbox}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{multicol}
+\usepackage{lipsum}
+% \usepackage{ragged2e}
+
+
+\title{\LARGE Análisis comparativo y predictivo de la evolución de competencias universitarias a partir de los exámenes Saber 11 y Saber Pro}
+\subtitle{\Large Comparative and predictive analysis of the evolution of university competences from saber 11 and saber pro exams.}
+
+%  Personalizar bibliografía 
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]} % mantiene el formato [1], [2], etc.
+\renewcommand{\section}[1]{}       % suprime el título automático de bibliografía
+\makeatother
+
+
+
+\begin{document}
+
+\maketitle
+
+% Bloque de autores en paralelo
+
+\begin{USBMedAuthorList}{
+  Jostin Alejanrdo Gómez Restrepo,1,Ciencias Básicas Facultad de Ingenierías Universidad de San Buenaventura,jostinalejandro16@gmail.com;
+  Samuel Giraldo Duque,2,Ciencias Básicas Facultad de Ingenierías Universidad de San Buenaventura,samuelgiraldo5@gmail.com;
+  Jairo Iván Coy Coy,3,Ciencias Básicas Facultad de Ingenierías Universidad de San Buenaventura,jairo.coy@usbmed.edu.co
+}
+\end{USBMedAuthorList}
+
+
+% Título del artículo 
+
+\begin{center}
+  \begin{minipage}{1.0\textwidth}
+    % Primera columna: imágenes + texto
+    \begin{minipage}[t]{0.3\textwidth}
+      \includegraphics[width=0.5cm]{img/lock.jpeg} \large OPEN ACCESS\\[16pt]
+      \includegraphics[width=4cm]{img/icon.png}\\[16pt]
+      % \justifying
+      {\fontsize{8pt}{10pt}\selectfont
+      \noindent
+      \textbf{Copyright:}\\ 
+      ©2025 La revista Ingenierías USBmed proporciona acceso abierto a todos sus contenidos bajo los términos de la licencia {creative commons} Atribución no comercial SinDerivar 4.04.0 Internacional (CC BY-NC-ND 4.04.0).
+
+      \vspace{4pt}
+      \textbf{Tipo de Artículo:} Investigación.\\
+      \textbf{Recibido:} 24-05-2019.\\
+      \textbf{Revisado:} 14-06-2019.\\ 
+      \textbf{Aprobado:} 19-06-2019.\\
+      \textbf{DOI:} 10.21500/20275846.4132.
+
+      \vspace{4pt}
+      \textbf{Referenciar así:}\\ 
+      C. M. Zapata Jaramillo, “A Representation of Model-Based Testing by using Essence Standard Kernel,” Ingenierías USBMed, vol. 16, n.º 1, pp. 1-9, 2025.
+
+      \vspace{4pt}
+      \textbf{Disponibilidad de datos:}\\
+      todos los datos relevantes están dentro del artículo, así como los archivos de soporte de información.
+
+      \vspace{4pt}
+      \textbf{Conflicto de intereses:} Los autores han declarado que no existen conflictos de intereses.
+
+      \vspace{4pt}
+      \textbf{Editor:} Andrés Felipe Hernández. Universidad de San Buenaventura, Medellín, Colombia.
+
+    \vspace{0.8cm}
+    \color{usbmedgray}
+    \hline
+      
+      }
+      \end{minipage}
+    \hfill
+    % Segunda columna: resumen en español e inglés
+    \begin{minipage}[t]{0.66\textwidth}
+      \selectlanguage{spanish}
+      \textbf{\color{usbmedblue} Resumen.} Este estudio presenta el diseño e implementación de un sistema de información orientado a integrar y analizar los resultados de las pruebas Saber 11 y Saber Pro de estudiantes de la Universidad San Buenaventura, con el propósito de examinar la evolución de sus competencias académicas y estimar el valor agregado institucional. La metodología incluyó la recolección de registros institucionales, su depuración, normalización e integración mediante herramientas de progrmación en Python (Pandas, NumPy y Scikit-learn). Se construyeron modelos predictivos basados en regresión lineal, árboles de decisión y KNN, validados con métricas de error cuadrático medio (RMSE) y coeficiente de determinación ($R^2$). Se incorporaron variables socioeconómicas y contextuales tales como el nivel de ingreso, escolaridad de los padres, tipo de institución de procedencia y acceso tecnológico, identificadas en la literatura colombiana como determinantes del desempeño en pruebas estandarizadas. Los resultados se sintetizan en tableros de control interactivos que permiten identificar patrones de crecimiento o estancamiento por programa académico, anticipar el desempeño en Saber Pro y orientar estrategias pedagógicas basadas en evidencia para fortalecer competencias y reducir brechas académicas.\\[8pt]
+    \textbf{\color{usbmedblue} Palabras clave:} Pruebas Saber 11, Pruebas Saber Pro, Modelo predictivos, Regresión lineal, Árboles de decisión, KNN, Variables socioeconómicas, Brechas académicas, Tableros de control interactivos, Valor agregado institucional.\\[8pt]
+
+      \vspace{4pt}
+
+      \selectlanguage{english}
+      \textbf{\color{usbmedblue} Abstract.} This study present the design and implementation of an information system oriented to integrate and analize the results of saber 11 and saber pro test of the San Buenaventura students with the purposes to examine the evolution of their academin competences and stimate the agregate institutional value. The methodology included the recolected institutional registers, their depurations, normalizations and integration throw programing tools in python (Pandas, Numpy and SckitLearn). Maked predictive models based in lineal regression, desicions trees and KNN, validates with root square mean error metrics (RSME) and detemination coefficient (R2). Incorporated socio-economicals variables and contextuals as income levels, parents schooling, origin type of institution and technological accesing, identified in the colombian literature as determinate performance in standarized tests. The results sintetized in interactives dashboards that identify patterns of growth or stagnation by academic program, anticipate the performance in Saber pro and guide pedagogical strategies based on evidence to strengthen competences and reduces academic gaps.\\[8pt]
+      \textbf{\color{usbmedblue} Keywords:} Saber 11 exam, Saber Pro exam, Predictive models, Lineal regression, Desicion trees, KNN, Socioeconomicals variables, Academic gaps, Interactives dashboards, Institutional agregate value.
+    \end{minipage}
+  \end{minipage}
+\end{center}
+
+\clearpage
+\newpage
+
+\newcommand{\autores}{Autor 1, Autor 2, Autor 3, et all.}
+\USBMedReplicatedHeader{\autores}
+
+\begin{multicols}{2}
+
+\customsection{Introducción}
+\lipsum[1-3] \cite{zapata2006pre}.
+
+\begin{table}[H]
+\centering
+\caption{Ejemplo con adjustbox en una columna}
+\label{tab:ejemplo}
+\adjustbox{max width=\columnwidth}{
+\begin{tabular}{|l|l|l|}
+\hline
+Columna1   & Columna2 & Columna3 \\
+\hline
+Parámetro1 & Dato1    & Extra1   \\
+Parámetro2 & Dato2    & Extra2   \\
+Parámetro3 & Dato3    & Extra3   \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\lipsum[1-3] \cite{heckel2020graph}.
+
+\customsection{Metodología}
+\lipsum[1-3] \cite{zapata2006pre}.
+
+\begin{eqnarray}
+  ax + b &=& c \\
+  y &=& \frac{z}{2}\\
+  ax + c &=& <0\\
+  \frac{x^2}{x+c} &=& a
+\end{eqnarray}
+
+\lipsum[1-3]
+
+\begin{equation}
+    \begin{bmatrix}
+        1 & 2 & 3\\
+        a & b & c\\
+        4 & 5 & 6\\
+        d & e & f
+    \end{bmatrix} \times
+        \begin{bmatrix}
+        1 & 2 & 3\\
+        a & b & c
+    \end{bmatrix}
+\end{equation}
+
+\subsection{Subsection I}
+\lipsum[1-3] \cite{zapata2006pre}. 
+
+\subsection{Subsection II}
+\lipsum[1-3] \cite{saeed2016experimental}. 
+\lipsum[1-3] \cite{singh2018implementing}.
+
+\subsection{Subsection III}
+\lipsum[1-2] \cite{heckel2020graph}. 
+\lipsum[1-2] \cite{villani2019integrating}
+\lipsum[1-2] \cite{meyer2006modellbasiertes}. 
+\lipsum[1-2] \cite{petry2020model}.
+
+% Placeholders para figuras (extraer del PDF si se desea)
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\columnwidth]{fig1.pdf}
+  \caption{Main MBT processes.}
+\end{figure}
+
+\subsection{Subsection III}
+Barón \cite{baron2019modelo} define una forma de expresar los elementos de una práctica: verbo nominalizado, calificadores y el objeto de trabajo. Se reescribe el nombre de la práctica como \emph{model-based testing of software systems}. A continuación se unifican términos de work products y activities.
+
+\begin{equation}
+    f(x) = a+b \cdot \sum{\frac{x}{x^2+1}}
+    \label{eq1}
+\end{equation}
+
+% Tablas principales (resumen)
+\begin{table*}[ht]
+  \centering
+  \caption{Terminology unification about work products of the practice model-based testing of software systems.}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{The Authors} & \textbf{Assigned name} & \textbf{Names in the previous representations} \\
+    \midrule
+    Autor 1 & System under test & System under test; system; software requirements \\
+    \bottomrule
+    Autor 2 & System under test & System under test; system; software requirements \\
+    \bottomrule
+    Autor 3 & System under test & System under test; system; software requirements \\
+    \bottomrule
+    Autor 4 & System under test & System under test; system; software requirements \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\customsection{Resultados}
+Barón \cite{baron2019modelo} define una forma de expresar los elementos de una práctica: verbo nominalizado, calificadores y el objeto de trabajo. Se reescribe el nombre de la práctica como \emph{model-based testing of software systems}. A continuación se unifican términos de work products y activities.
+
+\lipsum[1-3]
+
+\subsection{Subsection I}
+\lipsum[1-3]
+
+\subsection{Subsection II}
+\lipsum[1-3]
+
+\customsection{Discusión y conclusiones}
+\lipsum[1-3]
+
+\begin{table}[H] % el modificador H fija la tabla en el lugar exacto
+\centering
+\caption{Ejemplo en una sola columna}
+\label{tab:ejemplo}
+\begin{tabularx}{\columnwidth}{|X|X|}
+\hline
+Columna1   & Columna2 \\
+\hline
+Parámetro1 & Dato1    \\
+Parámetro2 & Dato2    \\
+Parámetro3 & Dato3    \\
+% \hline
+\end{tabularx}
+\end{table}
+
+\lipsum[1-2]
+
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=\columnwidth]{fig2.pdf}
+  \caption{Main MBT processes.}
+\end{figure*}
+
+\lipsum[1-3]
+
+% \customsection{Conclusiones}
+\begin{itemize}
+    \item \lipsum[50]
+    \item \lipsum[50]
+    \item \lipsum[50]
+\end{itemize}
+
+\customsection{Trabajo futuro}
+\begin{itemize}
+    \item \lipsum[10]
+    \item \lipsum[10]
+    \item \lipsum[10]
+    \item \lipsum[10]
+\end{itemize}
+
+\customsection{Agradecimientos}
+\lipsum[1-5]
+
+% Bibliografía con BibTeX
+\customsection{Referencias}
+% Evita que LaTeX cree su propio título
+% \renewcommand{\refname}{}
+\renewcommand{\refname}{} % Suprime el título "References"
+
+
+% Tu título personalizado
+% Bibliografía
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{multicols}
+
+\end{document}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%5
+
+I. Introducción
+II. Metodología
+III. Resultados
+IV. Discusión y conclusión
+V. Bibliografía
