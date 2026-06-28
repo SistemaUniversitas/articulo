@@ -108,98 +108,78 @@
 \begin{multicols}{2}
 
 \customsection{Introducción}
-\lipsum[1-3] \cite{zapata2006pre}.
+La calidad de la educación superior es un tema de creciente interés para las instituciones colombianas, en particular en lo relativo a la medición objetiva del desarrollo de competencias a lo largo del proceso formativo. En Colombia, el Instituto Colombiano para la Evaluación de la Educación (ICFES) administra dos instrumentos estandarizados de cobertura nacional: la prueba Saber 11, aplicada al término de la educación media, y la prueba Saber Pro, aplicada al final de la formación universitaria \cite{icfes2024_informeSaber11_2023}. Al evaluar competencias comparables en dos momentos del ciclo educativo, ambas pruebas conforman una fuente privilegiada para estudiar la evolución de las habilidades académicas del estudiante. Sin embargo, pocas instituciones de educación superior aprovechan de forma sistemática estos registros para comparar el desempeño inicial y final de sus estudiantes y orientar, con base en evidencia, sus estrategias formativas.
+Los factores estructurales y contextuales que tienen incidencia en los puntajes de las pruebas Saber 11 han sido estudiados en la literatura colombiana: nivel socioeconómico, escolaridad de los padres, tipo y jornada del colegio, acceso a recursos tecnológicos y pertenencia étnica, entre otros \cite{chica2010determinantes}, \cite{miranda2018ingreso}, \cite{sanchez2011etnia}, lo que establece qué variables de contexto debe capturar cualquier análisis riguroso. Sobre la relación entre ambas pruebas, trabajos recientes como \cite{garcia2021pruebas} han evidenciado correlaciones significativas en programas específicos y han empleado algoritmos de aprendizaje automático para predecir el desempeño en Saber Pro a partir de variables académicas y socioeconómicas \cite{mendieta2024modelo}, \cite{vanegas2022_prediccionSaberPro}, \cite{cervera2021modelo}. De manera complementaria, otros estudios han desarrollado metodologías longitudinales para estimar el valor agregado entre Saber 11 y Saber Pro \cite{maestre2022_valorAgregadoCalidadEducativa}, \cite{del2022indice}. Esta evidencia confirma que los datos de Saber 11, combinados con información de contexto, pueden alimentar modelos predictivos útiles.
+El marco que articula este propósito es el concepto de valor agregado educativo, introducido en la literatura de eficacia escolar por \cite{hanushek1971teacher} y adoptado en Colombia por el ICFES como medida del progreso en competencias entre dos momentos de la trayectoria formativa \cite{icfes2021valoragregado}. El valor agregado no se define por el resultado final alcanzado, sino por la diferencia entre el desempeño observado y el que cabría esperar según las condiciones iniciales del estudiante; cuantifica, así, el aporte propio de la institución, separándolo del perfil académico y socioeconómico de entrada.
+A pesar de que el ICFES administra ambas pruebas de forma sistemática, la información que generan permanece desarticulada: los resultados se almacenan y analizan de manera independiente, sin un mecanismo que vincule el desempeño de entrada de cada estudiante con su desempeño de salida. Además, los trabajos disponibles corresponden, en su mayoría, a estudios analíticos puntuales sobre muestras agregadas o nacionales, y no se materializan en un sistema de información operativo, integrado a la base de datos institucional y desplegado para consulta continua. La Universidad de San Buenaventura no es ajena a esta carencia, lo que limita su capacidad de anticipar el rendimiento de sus estudiantes y de sustentar cuantitativamente las decisiones sobre acompañamiento estudiantil, fortalecimiento curricular y asignación de recursos.
+En atención a esta necesidad, el objetivo general de este trabajo fue desarrollar un sistema de información para el análisis comparativo y predictivo de la evolución de las competencias académicas entre las pruebas Saber 11 y Saber Pro de los estudiantes de la Universidad de San Buenaventura. El estudio se orienta por la siguiente pregunta: ¿en qué medida es posible estimar el desempeño en Saber Pro a partir de los resultados de Saber 11 y de variables socioeconómicas y de contexto, de modo que el sistema permita cuantificar la evolución de las competencias y el valor agregado institucional?. Como hipótesis se planteó que el sistema permitiría predecir los resultados de Saber Pro con una precisión cercana al $70\%$ y evidenciar una mejora promedio del $10\%$ en las competencias entre ambas pruebas. Para responder a esta pregunta se integraron aproximadamente $1,32$ millones de pares de estudiantes emparejados a nivel individual en una base de datos relacional y se construyó un modelo de valor agregado cuyo motor predictivo es una red neuronal artificial de tipo perceptrón multicapa, contrastada frente a modelos de referencia de regresión lineal y de segmentación K-means, bajo dos configuraciones de entrada (con y sin variables socioeconómicas) y materializada en un tablero interactivo de apoyo a la toma de decisiones. Este artículo reporta el desempeño predictivo alcanzado y el valor agregado estimado por competencia y año, presentados con transparencia independientemente de que confirmen o no la hipótesis inicial.
 
-\begin{table}[H]
-\centering
-\caption{Ejemplo con adjustbox en una columna}
-\label{tab:ejemplo}
-\adjustbox{max width=\columnwidth}{
-\begin{tabular}{|l|l|l|}
-\hline
-Columna1   & Columna2 & Columna3 \\
-\hline
-Parámetro1 & Dato1    & Extra1   \\
-Parámetro2 & Dato2    & Extra2   \\
-Parámetro3 & Dato3    & Extra3   \\
-\hline
-\end{tabular}
-}
-\end{table}
 
-\lipsum[1-3] \cite{heckel2020graph}.
+
+
 
 \customsection{Metodología}
-\lipsum[1-3] \cite{zapata2006pre}.
 
-\begin{eqnarray}
-  ax + b &=& c \\
-  y &=& \frac{z}{2}\\
-  ax + c &=& <0\\
-  \frac{x^2}{x+c} &=& a
-\end{eqnarray}
+El sistema se concibió como un modelo de valor agregado: la red neuronal opera como motor predictivo que estima el desempeño esperado en Saber Pro, y el valor agregado institucional se obtiene como la diferencia entre el desempeño observado y dicho desempeño esperado. El desarrollo se describe en cuatro planos:  etapas, componentes, arquitecturas y modelos, que en conjunto detallan la construcción del sistema.
 
-\lipsum[1-3]
+\subsection{Etapas}
+El desarrollo se organizó en siete etapas sucesivas, desde la obtención de los datos hasta el despliegue. En la primera, de \emph{recolección e integración}, se unificaron las tablas de cada examen y se emparejó a cada estudiante de Saber Pro con su correspondiente de Saber 11 en el motor de base de datos. La segunda, de \emph{depuración y tratamiento de registros atípicos}, identificó y excluyó del análisis los registros inconsistentes, conservándolos en la base para preservar la integridad original. La tercera estableció la \emph{correspondencia de competencias} entre ambas pruebas y calculó un \emph{puntaje global} propio. La cuarta aplicó la \emph{normalización y el escalado} para llevar ambos exámenes a una escala común y particionó los datos de forma temporal por cohortes. La quinta definió el \emph{sistema de formas}, dos configuraciones de entrada que permiten aislar el aporte del contexto socioeconómico. La sexta comprendió el \emph{entrenamiento de los modelos de valor agregado} y la \emph{evaluación} de su desempeño sobre el conjunto de prueba. La séptima cuantificó el \emph{valor agregado} por competencia y año, e integró los resultados en un \emph{tablero interactivo} dispuesto para su despliegue en producción. El detalle de cada etapa se desarrolla en los componentes, arquitecturas y modelos que siguen.
 
-\begin{equation}
-    \begin{bmatrix}
-        1 & 2 & 3\\
-        a & b & c\\
-        4 & 5 & 6\\
-        d & e & f
-    \end{bmatrix} \times
-        \begin{bmatrix}
-        1 & 2 & 3\\
-        a & b & c
-    \end{bmatrix}
-\end{equation}
+\subsection{Componentes}
+La capa de datos se sustenta en una base de datos relacional PostgreSQL compuesta por veinticinco tablas de resultados: quince de Saber 11 (2010-2024) y diez de Saber Pro (2014-2023), una por año, donde cada tabla anual corresponde a una cohorte distinta. La integración se resolvió en el motor de base de datos mediante un cruce con cada estudiante a través de una tabla de llaves, obteniendo aproximadamente $1\,320\,000$ pares emparejados a partir de cerca de $6\,050\,000$ registros de Saber 11 y $1\,880\,000$ de Saber Pro. Este conjunto emparejado constituye la muestra efectiva del estudio. Del total, el análisis empleó las cohortes de Saber 11 de 2010 a 2018 y las de Saber Pro de 2016 a 2023; se excluyeron las cohortes de Saber Pro de 2014-2015 dado que el modelo de calificación que el ICFES implementaba en las pruebas Saber Pro del 2015 hacia atrás era diferente y no es consistente con los puntajes de 2016 en adelante, y las de Saber 11 de 2019-2024 por no contar aún con su correspondiente Saber Pro.
 
-\subsection{Subsection I}
-\lipsum[1-3] \cite{zapata2006pre}. 
+Dado que las competencias no reciben el mismo nombre en ambas pruebas, se estableció una correspondencia de pares análogos que vincula los cuatro módulos comparables (Tabla~\ref{tab:correspondencia}); el módulo de Ciencias Naturales de Saber 11 se excluyó del núcleo comparativo por carecer de análogo en Saber Pro. Sobre esa base se calculó un puntaje global propio para ambas pruebas, replicando la lógica del ICFES pero considerando únicamente los cuatro módulos con análogo \small{ \cite{ICFES_FichaMetodologica2022}, \cite{MEN_SINEB_Aprendizaje2023}, tal que \begin{equation} \text{Global}_{11} = \frac{(3\cdot MA)+(3\cdot LC)+(3\cdot SC)+(1\cdot IN)}{10}\cdot 5\end{equation} \begin{equation} \qquad \text{Global}_{\text{Pro}} = \frac{RC+LC+CC+IN}{4}, \end{equation} } donde el menor peso del Inglés en Saber 11 responde a un criterio de equidad socioeconómica que se propuso extender al global de Saber Pro.
 
-\subsection{Subsection II}
-\lipsum[1-3] \cite{saeed2016experimental}. 
-\lipsum[1-3] \cite{singh2018implementing}.
+El vector de entrada se organizó en dos configuraciones o formas. La Forma~1, línea base, emplea únicamente los cuatro módulos análogos de Saber 11, a los que en los módulos de razonamiento cuantitativo y competencias ciudadanas se añaden tres variables temporales: el año de cada prueba y la brecha en años entre ambas. La Forma~2, ampliada a veinte variables, incorpora a los cuatro módulos ocho variables socioeconómicas (carácter bilingüe y naturaleza del colegio, área de ubicación, jornada, género, estrato y nivel educativo de la madre y del padre), siete indicadores de ausencia y un indicador de institución objetivo, y prescinde de las variables temporales. La diferencia de error entre ambas formas cuantifica el aporte del contexto socioeconómico.
 
-\subsection{Subsection III}
-\lipsum[1-2] \cite{heckel2020graph}. 
-\lipsum[1-2] \cite{villani2019integrating}
-\lipsum[1-2] \cite{meyer2006modellbasiertes}. 
-\lipsum[1-2] \cite{petry2020model}.
+El preprocesamiento incorporó varias decisiones documentadas como supuestos. Los registros con puntaje cero se conservaron en la base pero se excluyeron del análisis, pues no representan un desempeño real; por la misma razón se excluyeron los registros de Saber Pro anteriores a 2016, generados con un método de calificación distinto. En el módulo de Inglés se conservó el nivel adicional ``-A1'' por su alta frecuencia en la población. Puesto que el ICFES entrega los puntajes en las escalas propias de cada prueba, no comparables entre sí, se aplicó una normalización Min-Max al rango $[0,1]$, independiente por tabla anual \cite{gil2014analisis}; los años 2010-2013 de Saber 11 (que usaban otra escala de calificación), anteriores a la reforma de 2014, se normalizaron con el mismo método, lo que se asume explícitamente como un supuesto metodológico. El vector de entrada de los modelos se estandarizó (puntaje $z$) antes del entrenamiento, y los valores ausentes de las variables socioeconómicas se imputaron por la mediana; ambos parámetros se ajustaron exclusivamente sobre el conjunto de entrenamiento para evitar la filtración de información. El procesamiento se realizó en Python (pandas, NumPy, scikit-learn y TensorFlow/Keras) sobre PostgreSQL, y los resultados se materializaron en un tablero interactivo desarrollado con Dash.
 
-% Placeholders para figuras (extraer del PDF si se desea)
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\columnwidth]{fig1.pdf}
-  \caption{Main MBT processes.}
-\end{figure}
+\begin{center}
+\footnotesize
+\captionof{table}{Correspondencia de pares análogos entre Saber 11 y Saber Pro.}
+\label{tab:correspondencia}
+\begin{tabular}{p{0.30\columnwidth} p{0.28\columnwidth} p{0.27\columnwidth}}
+\hline
+\textbf{Saber 11} & \textbf{Saber Pro} & \textbf{Competencia general} \\
+\hline
+Matemáticas & Razonamiento cuantitativo & Lógico-cuantitativa \\
+Lectura crítica / Lenguaje & Lectura crítica & Lectora-comunicativa \\
+Sociales y ciudadanas & Competencias ciudadanas & Ciudadana-cívica \\
+Inglés & Inglés & Inglés \\
+\hline
+\end{tabular}
+\end{center}
 
-\subsection{Subsection III}
-Barón \cite{baron2019modelo} define una forma de expresar los elementos de una práctica: verbo nominalizado, calificadores y el objeto de trabajo. Se reescribe el nombre de la práctica como \emph{model-based testing of software systems}. A continuación se unifican términos de work products y activities.
+\subsection{Arquitecturas}
+El sistema de información se estructuró en capas. La capa de datos la conforma la base relacional PostgreSQL; sobre ella, la capa de integración y procesamiento ejecuta la unificación y el cruce en SQL y el preprocesamiento y modelado en Python. La capa de modelado aloja el motor de valor agregado y sus modelos de referencia, y la capa de presentación expone los resultados mediante un tablero Dash multipágina que consume las predicciones y las tablas fuente. El despliegue se dispuso sobre un servidor Ubuntu con Gunicorn como servidor de aplicación, systemd para la gestión del servicio y Nginx como proxy inverso con HTTPS mediante Certbot, empleando dos entornos virtuales independientes para el componente de extracción y transformación y para el tablero.
 
-\begin{equation}
-    f(x) = a+b \cdot \sum{\frac{x}{x^2+1}}
-    \label{eq1}
-\end{equation}
+El motor predictivo es una red neuronal artificial de tipo perceptrón multicapa \cite{goodfellow2016deep}. Todas las redes comparten la misma arquitectura, organizada en tres capas ocultas de tamaño decreciente y una capa de salida lineal de una sola neurona que entrega el puntaje continuo del módulo (Tabla~\ref{tab:arquitectura}). Los pesos se inicializan con el método de He y el entrenamiento emplea el optimizador Adam (tasa de aprendizaje inicial de $0{,}001$) con la función de pérdida de error cuadrático medio, lotes de $512$ observaciones y un máximo de cien épocas. Para contener el sobreajuste se aplican detención temprana que restaura los pesos del mejor estado sobre validación, con paciencia de quince épocas, y reducción adaptativa de la tasa de aprendizaje cuando el desempeño deja de mejorar. Se entrenó una red independiente por cada competencia y por cada forma, de modo que cada una optimiza un único objetivo sin interferencia entre módulos.
 
-% Tablas principales (resumen)
-\begin{table*}[ht]
-  \centering
-  \caption{Terminology unification about work products of the practice model-based testing of software systems.}
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    \textbf{The Authors} & \textbf{Assigned name} & \textbf{Names in the previous representations} \\
-    \midrule
-    Autor 1 & System under test & System under test; system; software requirements \\
-    \bottomrule
-    Autor 2 & System under test & System under test; system; software requirements \\
-    \bottomrule
-    Autor 3 & System under test & System under test; system; software requirements \\
-    \bottomrule
-    Autor 4 & System under test & System under test; system; software requirements \\
-    \bottomrule
-  \end{tabular}
-\end{table*}
+\begin{center}
+\captionof{table}{Arquitectura de la red neuronal (idéntica en todas las redes).}
+\label{tab:arquitectura}
+\begin{tabular}{c c p{0.5\columnwidth}}
+\hline
+\textbf{Capa} & \textbf{Tamaño} & \textbf{Configuración} \\
+\hline
+Oculta 1 & 64 & Inicialización He, normalización por lotes, LeakyReLU $(0{,}01)$ \\
+Oculta 2 & 32 & ReLU, abandono (dropout) del $20\%$ \\
+Oculta 3 & 16 & ReLU \\
+Salida & 1 & Activación lineal \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Modelos}
+El modelo principal es el motor de valor agregado descrito en su configuración \emph{V3\_5}. Esta configuración resultó de una exploración por factores aislados, en la que se ensayó un cambio a la vez: ingeniería de variables, función de pérdida robusta, variables temporales y separación en modelos independientes, y se conservaron únicamente los ajustes que mejoraron el desempeño de cada módulo; de esa síntesis, la única especialización que permaneció fue la incorporación de las tres variables temporales en los módulos de razonamiento cuantitativo y competencias ciudadanas de la Forma~1. Para separar las mejoras reales del ruido de la inicialización aleatoria, cada red se entrenó tres veces con semillas distintas (42, 123 y 777) y la predicción definitiva de cada estudiante se obtiene como el promedio de las tres corridas; este promediado por conjunto (\emph{ensemble}) reduce la varianza de la estimación sin alterar su sesgo. Las métricas reportadas corresponden al \emph{ensemble}, recalculadas sobre el conjunto de prueba y no al promedio de las métricas individuales. A partir de las predicciones, el puntaje global se reconstruyó por un camino explícito —desnormalización de cada módulo, aplicación de la fórmula de ponderación y nueva normalización— y el valor agregado se cuantificó como \begin{equation} \text{VA} = y_{\text{obs}} - \hat{y}, \end{equation} por competencia y por año.
+
+Como modelos de referencia, frente a los cuales se contrasta la red, se construyeron una regresión lineal, que actúa como línea base, y un esquema de segmentación K-means bajo la estrategia agrupar-y-predecir (\emph{cluster-then-predict}) \cite{mcqueen1967some}: se forman grupos según el perfil de entrada y a cada grupo se le asigna una respuesta: el promedio de sus miembros o una regresión lineal local, con un número de grupos de $256$ seleccionado por el error de validación. La técnica de árboles de decisión, contemplada inicialmente, no se implementó y se plantea como trabajo futuro.
+
+El desempeño de los modelos se evaluó sobre el conjunto de prueba —la cohorte de 2018— mediante el error absoluto medio (MAE), la raíz del error cuadrático medio (RMSE) y el coeficiente de determinación ($R^2$) por competencia \cite{hodson2022rmse}, \cite{chicco2021r2}. La partición temporal, que entrena con cohortes pasadas y evalúa con una posterior, ofrece una estimación honesta y conservadora del desempeño esperado sobre cohortes futuras.
+
+
+
+
 
 \customsection{Resultados}
 Barón \cite{baron2019modelo} define una forma de expresar los elementos de una práctica: verbo nominalizado, calificadores y el objeto de trabajo. Se reescribe el nombre de la práctica como \emph{model-based testing of software systems}. A continuación se unifican términos de work products y activities.
